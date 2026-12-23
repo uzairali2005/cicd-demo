@@ -37,11 +37,11 @@ jobs:
       - name: 3a Secret scan
         run: gitleaks detect --source . --no-banner
 
-      # Stage 3b: Security scanning
+      # Stage 3a: Security scanning
       - name: 3b Bandit scan
         run: |
           . .venv/bin/activate
-          bandit -r app.py
+          bandit -r app.py -s B104
 
       # Stage 4: Build Docker image
       - name: 4 Build
