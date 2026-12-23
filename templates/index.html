@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | DevTasks{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <p class="date-label">YOUR WORKSPACE</p>
+        <h1>Dashboard</h1>
+        <p class="subtitle">Manage your tasks and stay productive.</p>
+    </div>
+
+    <div class="topbar-right">
+        <span class="status-dot"></span>
+        All systems operational
+    </div>
+</header>
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon purple">▤</div>
+        <p>Total Tasks</p>
+        <h2>{{ total }}</h2>
+        <small>All your tasks</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">◷</div>
+        <p>Pending Tasks</p>
+        <h2>{{ pending }}</h2>
+        <small>Waiting to be completed</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <p>Completed Tasks</p>
+        <h2>{{ completed }}</h2>
+        <small>Successfully finished</small>
+    </div>
+
+</section>
+
+<section class="content-grid">
+
+    <div class="panel add-panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Create New Task</h2>
+                <p>Add something to your workspace.</p>
+            </div>
+            <span class="heading-icon">＋</span>
+        </div>
+
+        <form action="/add" method="POST">
+
+            <label>Task Name</label>
+            <input
+                type="text"
+                name="title"
+                placeholder="What needs to be done?"
+                required
+            >
+
+            <label>Category</label>
+            <select name="category">
+                <option>University</option>
+                <option>Personal</option>
+                <option>Work</option>
+                <option>Other</option>
+            </select>
+
+            <label>Priority</label>
+            <select name="priority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+            </select>
+
+            <button type="submit" class="primary-btn">
+                + Add Task
+            </button>
+
+        </form>
+    </div>
+
+    <div class="panel tasks-panel" id="tasks">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Recent Tasks</h2>
+                <p>Your latest activities.</p>
+            </div>
+            <span class="task-count">{{ total }} tasks</span>
+        </div>
+
+        {% if tasks %}
+
+        <div class="task-list">
+
+            {% for task in tasks %}
+
+            <div class="task-item">
+
+                <div class="task-info">
+
+                    <div class="task-check">
+                        {% if task.completed %}
+                        ✓
+                        {% else %}
+                        ○
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <h3 class="{% if task.completed %}completed{% endif %}">
+                            {{ task.title }}
+                        </h3>
+
+                        <small>{{ task.category }}</small>
+                    </div>
+
+                </div>
+
+                <div class="task-actions">
+
+                    <span class="priority {{ task.priority|lower }}">
+                        {{ task.priority }}
+                    </span>
+
+                    <a href="/complete/{{ task.id }}" class="action-link">
+                        {% if task.completed %}
+                        Undo
+                        {% else %}
+                        Complete
+                        {% endif %}
+                    </a>
+
+                    <a href="/delete/{{ task.id }}" class="delete-link">
+                        Delete
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <div>✦</div>
+            <h3>No tasks yet</h3>
+            <p>Create your first task to get started.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}
