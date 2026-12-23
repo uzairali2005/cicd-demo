@@ -1,2 +1,14 @@
-.venv/ 
+# GitHub Actions self-hosted runner
+actions-runner/
+
+# Python environment
+.venv/
 __pycache__/
+*.pyc
+
+# Testing
+.pytest_cache/
+
+# Database and secrets
+tasks.db
+.env
