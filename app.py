@@ -31,14 +31,28 @@ def init_db():
 
 @app.route("/")
 def dashboard():
+    search = request.args.get("search", "").strip()
+
     conn = get_db()
 
-    tasks = conn.execute(
-        "SELECT * FROM tasks ORDER BY id DESC"
-    ).fetchall()
+    if search:
+        tasks = conn.execute(
+            "SELECT * FROM tasks WHERE title LIKE ? ORDER BY id DESC",
+            (f"%{search}%",)
+        ).fetchall()
+    else:
+        tasks = conn.execute(
+            "SELECT * FROM tasks ORDER BY id DESC"
+        ).fetchall()
 
-    total = len(tasks)
-    completed = sum(task["completed"] for task in tasks)
+    total = conn.execute(
+        "SELECT COUNT(*) FROM tasks"
+    ).fetchone()[0]
+
+    completed = conn.execute(
+        "SELECT COUNT(*) FROM tasks WHERE completed = 1"
+    ).fetchone()[0]
+
     pending = total - completed
 
     conn.close()
@@ -48,7 +62,8 @@ def dashboard():
         tasks=tasks,
         total=total,
         completed=completed,
-        pending=pending
+        pending=pending,
+        search=search
     )
 
 
@@ -106,7 +121,7 @@ def delete_task(task_id):
 
 @app.route("/health")
 def health():
-    return {"status": "healthy"}, 200
+    return {"status": "unhealthy"}, 503
 
 
 init_db()
