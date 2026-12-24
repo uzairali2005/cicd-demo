@@ -95,6 +95,23 @@
             <span class="task-count">{{ total }} tasks</span>
         </div>
 
+	<form action="/" method="GET" class="search-form">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search tasks by title..."
+        value="{{ search }}"
+    >
+
+    <button type="submit" class="primary-btn">
+        Search
+    </button>
+
+    {% if search %}
+    <a href="/" class="action-link">Clear</a>
+    {% endif %}
+	</form>
+
         {% if tasks %}
 
         <div class="task-list">
