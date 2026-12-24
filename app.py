@@ -121,7 +121,7 @@ def delete_task(task_id):
 
 @app.route("/health")
 def health():
-    return {"status": "unhealthy"}, 503
+    return {"status": "healthy"}, 200
 
 
 init_db()
